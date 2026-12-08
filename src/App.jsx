@@ -7,6 +7,8 @@ import { useState, useEffect } from "react";
 
 function App() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [recipePage, setRecipePage] = useState(1);
+  const pageSize = 24;
   const [favorites, setFavorites] = useState(() => {
     try {
       const saved = localStorage.getItem("favorites");
@@ -54,6 +56,9 @@ function App() {
 
     return nameMatches || ingredientsMatch;
   });
+  const pageCount = Math.ceil(filteredRecipes.length / pageSize);
+  const visibleRecipes = filteredRecipes.slice((recipePage - 1) * pageSize, recipePage * pageSize);
+
   return (
     // Need to add the <> </> to let me group multiple elements
     <>
@@ -74,7 +79,7 @@ function App() {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => { setSearchQuery(e.target.value); setRecipePage(1); }}
                 placeholder="Search recipes or ingredients..."
                 aria-label="Search recipes or ingredients"
               />
@@ -84,7 +89,7 @@ function App() {
               <p>{filteredRecipes.length} recipes</p>
             </div>
             <div className="recipes">
-              {filteredRecipes.map((recipe) => (
+              {visibleRecipes.map((recipe) => (
                 <RecipeCard
                   key={recipe.id}
                   recipe={recipe}
@@ -95,6 +100,13 @@ function App() {
                 />
               ))}
             </div>
+            {pageCount > 1 && (
+              <nav className="pagination" aria-label="Recipe pages">
+                <button type="button" disabled={recipePage === 1} onClick={() => setRecipePage(recipePage - 1)}>Previous</button>
+                <span>Page {recipePage} of {pageCount}</span>
+                <button type="button" disabled={recipePage === pageCount} onClick={() => setRecipePage(recipePage + 1)}>Next</button>
+              </nav>
+            )}
             <Teams />
           </>
         ) : currentPage === "favorites" ? (
