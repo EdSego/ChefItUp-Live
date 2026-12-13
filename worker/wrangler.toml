@@ -4,8 +4,8 @@ compatibility_date = "2026-12-01"
 
 [vars]
 # Activate only after setting the origins, secrets, and confirming NRP project eligibility.
-CHEF_ENABLED = "false"
-ALLOWED_ORIGINS = "https://YOUR-GITHUB-USERNAME.github.io"
+CHEF_ENABLED = "true"
+ALLOWED_ORIGINS = "https://edsego.github.io"
 NRP_MODEL = "qwen3-small"
 MAX_DAILY_REQUESTS = "300"
 
