@@ -1,0 +1,29 @@
+.chef-chat { margin: 42px auto; }
+.chef-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.chef-clear { flex-shrink: 0; }
+.chef-notice, .chef-composer, .chef-welcome { background: var(--secondary-color); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.chef-notice { margin-top: 20px; }
+.chef-conversation { margin: 24px 0; }
+.chef-welcome { text-align: center; padding: 40px 24px; }
+.chef-suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+.chef-suggestions button { background: transparent; color: var(--button-color); border: 1px solid var(--line); max-width: 300px; }
+.chef-message { margin: 20px 0; padding: 24px; background: var(--secondary-color); border: 1px solid var(--line); border-radius: 14px; overflow-wrap: anywhere; }
+.chef-message-user { margin-left: 12%; background: #f6d4ad; }
+.chef-speaker { font-size: 13px; font-weight: 800; color: var(--button-color); }
+.chef-message-text { white-space: pre-wrap; color: var(--text-color); }
+.chef-results { margin-top: 28px; }
+.chef-results h2 { font-size: 24px; }
+.chef-results .recipes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.chef-match, .chef-pantry { font-size: 13px; margin: 10px 0; }
+.chef-composer label { display: block; font-weight: 700; margin-bottom: 8px; }
+.chef-composer textarea { display: block; width: 100%; resize: vertical; min-height: 90px; max-height: 300px; border: 1px solid #bca58f; border-radius: 8px; padding: 12px; color: var(--text-color); background: white; font: inherit; }
+.chef-send-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0; }
+.chef-send-row span, .chef-footnote { font-size: 12px; color: var(--muted); }
+.chef-footnote { margin: 14px 0 0; }
+.chef-error { color: #9a2419; margin: 12px 0; }
+@media (max-width: 650px) {
+  .chef-heading { align-items: flex-start; flex-direction: column; }
+  .chef-message { padding: 16px; }
+  .chef-results .recipes { grid-template-columns: 1fr; }
+  .chef-composer { padding: 16px; }
+}

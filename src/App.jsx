@@ -2,6 +2,7 @@ import "./App.css";
 import Header from "./components/Header";
 import RecipeCard from "./components/RecipeCard";
 import Teams from "./components/Teams";
+import ChefChat from "./components/ChefChat";
 import recipes from "./data/recipes";
 import { useState, useEffect } from "react";
 
@@ -143,17 +144,7 @@ function App() {
             )}
           </>
         ) : (
-          <section className="chef-placeholder">
-            <h1>Talk to Chef</h1>
-            <p>AI cooking assistant — planned future feature.</p>
-            <p>
-              Get personalized recipe recommendations, cooking tips, and meal
-              inspiration.
-            </p>
-            <button onClick={() => setCurrentPage("home")}>
-              Back to Recipes
-            </button>
-          </section>
+          <ChefChat recipes={recipes} favorites={favorites} onToggleFavorite={toggleFavorites} />
         )}
       </main>
     </>
