@@ -174,36 +174,6 @@ Point the local frontend to `http://localhost:8787/chat`. Use a development widg
 
 NRP use must remain within the project's approved educational access and the [NRP Fair Use Policy](https://nrp.ai/documentation/userdocs/ai/llm-managed/fair-use/), which requires nonprofit, noncommercial use. Public availability of this school demonstration does not remove those requirements.
 
-### Configure Turnstile and the Worker
-
-1. Create a Cloudflare Turnstile widget. For the current GitHub Pages deployment, allow `edsego.github.io` as a hostname, without `https://` or `/ChefItUp-Live/`. Use Managed mode and the Rest of World region to match the integration. Keep its secret key private. See [Turnstile setup](https://developers.cloudflare.com/turnstile/get-started/).
-2. Review `worker/wrangler.toml`. `ALLOWED_ORIGINS` must contain the exact frontend origin, including its scheme but excluding any repository path or trailing slash. Multiple origins can be comma-separated. `CHEF_ENABLED = "true"` enables AI access; set it to `"false"` and redeploy to disable access. Review `NRP_MODEL` and `MAX_DAILY_REQUESTS` before changing them.
-3. From the repository root, authenticate and store the two secrets through Wrangler's interactive prompts:
-
-   ```bash
-   npx wrangler@4 login
-   npx wrangler@4 secret put NRP_API_KEY --config worker/wrangler.toml
-   npx wrangler@4 secret put TURNSTILE_SECRET_KEY --config worker/wrangler.toml
-   npx wrangler@4 deploy --config worker/wrangler.toml
-   ```
-
-   If first-time secret creation asks to create the Worker, accept that creation and then deploy the complete code and Durable Object migration. Deploying this configuration creates the `CHEF_QUOTA` binding. Changing models may require adjusting the model's JSON or thinking options in `worker/index.js`. See [Wrangler commands](https://developers.cloudflare.com/workers/wrangler/commands/workers/).
-
-### Configure GitHub Pages
-
-In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and add these public repository variables:
-
-| Variable | Value for this deployment |
-| --- | --- |
-| `VITE_CHEF_API_URL` | `https://chef-it-up-assistant.perryboi125.workers.dev/chat` |
-| `VITE_TURNSTILE_SITE_KEY` | The public site key from the configured Turnstile widget |
-
-The Pages workflow passes these values to Vite at build time. Rebuild the site after changing them. In **Settings → Pages**, select **GitHub Actions** as the publishing source.
-
-The workflow in `.github/workflows/deploy.yml` builds and deploys the frontend when changes reach `main`; it also supports manual runs. Pushing another branch does not automatically deploy it through the push trigger. The Worker is deployed separately with Wrangler, so a successful Pages deployment does not update the backend.
-
-The Worker's public `workers.dev` route must be enabled. Its root URL is an API rather than a web page; visiting it directly can return an origin or method error. Test the assistant through Talk to Chef on an allowed frontend.
-
 ## How recipe recommendations work
 
 1. The user submits a cooking question and completes Turnstile verification.
